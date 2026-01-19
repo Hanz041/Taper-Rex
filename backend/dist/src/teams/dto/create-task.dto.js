@@ -13,6 +13,7 @@ exports.CreateTaskDto = void 0;
 const class_validator_1 = require("class-validator");
 class CreateTaskDto {
     title;
+    deadline;
 }
 exports.CreateTaskDto = CreateTaskDto;
 __decorate([
@@ -21,4 +22,9 @@ __decorate([
     (0, class_validator_1.MinLength)(3, { message: 'Title must be at least 3 characters long' }),
     __metadata("design:type", String)
 ], CreateTaskDto.prototype, "title", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsISO8601)({}, { message: 'Deadline must be a valid ISO8601 date string' }),
+    __metadata("design:type", String)
+], CreateTaskDto.prototype, "deadline", void 0);
 //# sourceMappingURL=create-task.dto.js.map

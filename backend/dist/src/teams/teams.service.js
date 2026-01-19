@@ -50,12 +50,13 @@ let TeamsService = class TeamsService {
             },
         });
     }
-    async createTask(teamId, title) {
+    async createTask(teamId, title, deadline) {
         return this.prisma.task.create({
             data: {
                 title,
                 status: 'TODO',
                 teamId,
+                deadline: deadline ? new Date(deadline) : undefined,
             },
         });
     }

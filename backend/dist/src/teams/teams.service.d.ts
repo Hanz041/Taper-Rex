@@ -8,6 +8,7 @@ export declare class TeamsService {
             id: number;
             title: string;
             status: string;
+            deadline: Date | null;
             teamId: number;
         }[];
         name: string;
@@ -23,6 +24,7 @@ export declare class TeamsService {
             id: number;
             title: string;
             status: string;
+            deadline: Date | null;
             teamId: number;
         }[];
         name: string;
@@ -32,16 +34,18 @@ export declare class TeamsService {
         name: string;
         id: number;
     }>;
-    createTask(teamId: number, title: string): Promise<{
+    createTask(teamId: number, title: string, deadline?: string): Promise<{
         id: number;
         title: string;
         status: string;
+        deadline: Date | null;
         teamId: number;
     }>;
     updateTaskStatus(taskId: number, status: string): Promise<{
         id: number;
         title: string;
         status: string;
+        deadline: Date | null;
         teamId: number;
     }>;
     updateTeam(teamId: number, name: string): Promise<{
@@ -56,12 +60,14 @@ export declare class TeamsService {
         id: number;
         title: string;
         status: string;
+        deadline: Date | null;
         teamId: number;
     }>;
     renameTask(taskId: number, title: string): Promise<{
         id: number;
         title: string;
         status: string;
+        deadline: Date | null;
         teamId: number;
     }>;
     private calculateProgress;

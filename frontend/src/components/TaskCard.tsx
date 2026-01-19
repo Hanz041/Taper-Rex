@@ -6,6 +6,7 @@ interface Task {
     id: number;
     title: string;
     status: TaskStatus;
+    deadline?: string | null;
 }
 
 interface TaskCardProps {
@@ -18,6 +19,7 @@ interface TaskCardProps {
     setEditingTitle?: (title: string) => void;
     onRename?: (taskId: number) => void;
     onRenameCancel?: () => void;
+    showDeadline?: boolean;
 }
 
 const TaskCard: React.FC<TaskCardProps> = ({
@@ -29,8 +31,25 @@ const TaskCard: React.FC<TaskCardProps> = ({
     editingTitle,
     setEditingTitle,
     onRename,
-    onRenameCancel
+    onRenameCancel,
+    showDeadline
 }) => {
+    // Helper: konversi UTC ke WIB dan format
+    const formatDeadline = (iso: string) => {
+        const date = new Date(iso);
+        // WIB = UTC+7
+        const wib = new Date(date.getTime() + 7 * 60 * 60 * 1000);
+        return wib.toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta' });
+    };
+    // Reminder logic
+    let deadlineWarning = '';
+    if (showDeadline && task.deadline) {
+        const now = new Date();
+        const deadline = new Date(task.deadline);
+        const diffMs = deadline.getTime() - now.getTime();
+        if (diffMs < 0) deadlineWarning = '⚠️ Lewat deadline!';
+        else if (diffMs < 24 * 60 * 60 * 1000) deadlineWarning = '⏰ <24 jam!';
+    }
     return (
         <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow relative">
             {isEditing ? (
@@ -52,6 +71,12 @@ const TaskCard: React.FC<TaskCardProps> = ({
                         <button onClick={() => onRenameStart(task.id, task.title)} title="Rename" className="text-xs text-indigo-500 hover:text-indigo-700 ml-2">✏️</button>
                     )}
                 </h3>
+            )}
+            {showDeadline && task.deadline && (
+                <div className="text-xs text-gray-500 mb-2 flex items-center gap-2">
+                    <span>🗓️ Deadline: {formatDeadline(task.deadline)}</span>
+                    {deadlineWarning && <span className={deadlineWarning.includes('Lewat') ? 'text-red-500 font-bold' : 'text-yellow-600 font-bold'}>{deadlineWarning}</span>}
+                </div>
             )}
             <button
                 onClick={() => onDelete && onDelete(task.id)}

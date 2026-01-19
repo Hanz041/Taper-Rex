@@ -9,12 +9,13 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
 const teams_module_1 = require("./teams/teams.module");
+const auth_module_1 = require("./auth/auth.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [teams_module_1.TeamsModule],
+        imports: [teams_module_1.TeamsModule, auth_module_1.AuthModule],
         controllers: [],
         providers: [],
     })

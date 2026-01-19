@@ -46,12 +46,13 @@ export class TeamsService {
         });
     }
 
-    async createTask(teamId: number, title: string) {
+    async createTask(teamId: number, title: string, deadline?: string) {
         return this.prisma.task.create({
             data: {
                 title,
                 status: 'TODO',
                 teamId,
+                deadline: deadline ? new Date(deadline) : undefined,
             },
         });
     }

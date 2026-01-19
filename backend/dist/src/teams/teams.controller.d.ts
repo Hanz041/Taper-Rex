@@ -12,6 +12,7 @@ export declare class TeamsController {
             id: number;
             title: string;
             status: string;
+            deadline: Date | null;
             teamId: number;
         }[];
         name: string;
@@ -23,6 +24,7 @@ export declare class TeamsController {
             id: number;
             title: string;
             status: string;
+            deadline: Date | null;
             teamId: number;
         }[];
         name: string;
@@ -36,12 +38,14 @@ export declare class TeamsController {
         id: number;
         title: string;
         status: string;
+        deadline: Date | null;
         teamId: number;
     }>;
     updateTaskStatus(id: number, updateTaskStatusDto: UpdateTaskStatusDto): Promise<{
         id: number;
         title: string;
         status: string;
+        deadline: Date | null;
         teamId: number;
     }>;
     updateTeam(id: number, updateTeamDto: UpdateTeamDto): Promise<{
@@ -56,12 +60,14 @@ export declare class TeamsController {
         id: number;
         title: string;
         status: string;
+        deadline: Date | null;
         teamId: number;
     }>;
     renameTask(id: number, title: string): Promise<{
         id: number;
         title: string;
         status: string;
+        deadline: Date | null;
         teamId: number;
     }>;
 }

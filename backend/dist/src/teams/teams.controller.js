@@ -14,6 +14,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TeamsController = void 0;
 const common_1 = require("@nestjs/common");
+const passport_1 = require("@nestjs/passport");
 const teams_service_1 = require("./teams.service");
 const create_team_dto_1 = require("./dto/create-team.dto");
 const create_task_dto_1 = require("./dto/create-task.dto");
@@ -34,7 +35,7 @@ let TeamsController = class TeamsController {
         return this.teamsService.createTeam(createTeamDto.name);
     }
     async createTask(id, createTaskDto) {
-        return this.teamsService.createTask(id, createTaskDto.title);
+        return this.teamsService.createTask(id, createTaskDto.title, createTaskDto.deadline);
     }
     async updateTaskStatus(id, updateTaskStatusDto) {
         return this.teamsService.updateTaskStatus(id, updateTaskStatusDto.status);
@@ -121,6 +122,7 @@ __decorate([
 ], TeamsController.prototype, "renameTask", null);
 exports.TeamsController = TeamsController = __decorate([
     (0, common_1.Controller)(),
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
     __metadata("design:paramtypes", [teams_service_1.TeamsService])
 ], TeamsController);
 //# sourceMappingURL=teams.controller.js.map

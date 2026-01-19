@@ -7,6 +7,7 @@ interface Task {
   id: number;
   title: string;
   status: 'TODO' | 'DOING' | 'DONE';
+  deadline?: string | null;
 }
 
 interface TeamData {
@@ -23,6 +24,7 @@ function ProjectDetail() {
   const [error, setError] = useState<string | null>(null);
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [isCreating, setIsCreating] = useState(false);
+  const [newTaskDeadline, setNewTaskDeadline] = useState('');
   const [isEditingName, setIsEditingName] = useState(false);
   const [newTeamName, setNewTeamName] = useState('');
   const [editingTaskId, setEditingTaskId] = useState<number|null>(null);
@@ -122,13 +124,13 @@ function ProjectDetail() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ title: newTaskTitle }),
+        body: JSON.stringify({ title: newTaskTitle, deadline: newTaskDeadline ? new Date(newTaskDeadline).toISOString() : undefined }),
       });
 
       if (!response.ok) throw new Error('Failed to create task');
 
       setNewTaskTitle('');
-      // Optimistically update or re-fetch
+      setNewTaskDeadline('');
       fetchTeamData();
     } catch (err) {
       alert('Error creating task');
@@ -242,7 +244,7 @@ function ProjectDetail() {
         <div className="flex justify-between items-center mb-6">
           <h3 className="text-xl font-bold text-gray-800">Project Tasks</h3>
 
-          <form onSubmit={handleCreateTask} className="flex gap-2">
+          <form onSubmit={handleCreateTask} className="flex gap-2 items-center flex-wrap">
             <input
               type="text"
               placeholder="New Task Title..."
@@ -251,6 +253,16 @@ function ProjectDetail() {
               className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-64"
               disabled={isCreating}
             />
+            <input
+              type="datetime-local"
+              value={newTaskDeadline}
+              onChange={e => setNewTaskDeadline(e.target.value)}
+              className="border border-gray-300 rounded-lg px-2 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              disabled={isCreating}
+              title="Deadline (WIB)"
+              step="60"
+            />
+            <span className="text-xs text-gray-400">WIB</span>
             <button
               type="submit"
               disabled={isCreating || !newTaskTitle.trim()}
@@ -285,6 +297,7 @@ function ProjectDetail() {
                   setEditingTitle={setEditingTaskTitle}
                   onRename={handleRenameTask}
                   onRenameCancel={() => { setEditingTaskId(null); setEditingTaskTitle(''); }}
+                  showDeadline
                 />
               ))}
               {todoTasks.length === 0 && <p className="text-center text-gray-400 text-sm py-4">No tasks to do.</p>}
@@ -313,6 +326,7 @@ function ProjectDetail() {
                   setEditingTitle={setEditingTaskTitle}
                   onRename={handleRenameTask}
                   onRenameCancel={() => { setEditingTaskId(null); setEditingTaskTitle(''); }}
+                  showDeadline
                 />
               ))}
               {doingTasks.length === 0 && <p className="text-center text-gray-400 text-sm py-4">No active tasks.</p>}
@@ -341,6 +355,7 @@ function ProjectDetail() {
                   setEditingTitle={setEditingTaskTitle}
                   onRename={handleRenameTask}
                   onRenameCancel={() => { setEditingTaskId(null); setEditingTaskTitle(''); }}
+                  showDeadline
                 />
               ))}
               {doneTasks.length === 0 && <p className="text-center text-gray-400 text-sm py-4">No completed tasks.</p>}
