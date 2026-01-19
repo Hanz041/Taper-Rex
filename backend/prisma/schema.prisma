@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Team {
+  id    Int    @id @default(autoincrement())
+  name  String
+  tasks Task[]
+}
+
+model Task {
+  id     Int    @id @default(autoincrement())
+  title  String
+  status String @default("TODO")
+  teamId Int
+  team   Team   @relation(fields: [teamId], references: [id])
+}

@@ -1,0 +1,21 @@
+# Task List: Create New Project Functionality
+
+- [/] Explore codebase <!-- id: 0 -->
+    - [/] Locate "Create New Project" card in frontend <!-- id: 1 -->
+    - [/] Check backend for team creation endpoints <!-- id: 2 -->
+- [x] Plan implementation <!-- id: 3 -->
+    - [x] Design frontend UI for creation (modal vs page) <!-- id: 4 -->
+    - [x] Design backend schema/DTO updates if needed <!-- id: 5 -->
+- [x] Implement Backend <!-- id: 6 -->
+    - [x] Ensure `POST /teams` exists and works <!-- id: 7 -->
+- [x] Implement Frontend <!-- id: 8 -->
+    - [x] Create "New Project" modal/form <!-- id: 9 -->
+    - [x] Connect to backend API <!-- id: 10 -->
+    - [x] Update project list on success <!-- id: 11 -->
+- [x] Verify <!-- id: 12 -->
+    - [x] Test creating a new project <!-- id: 13 -->
+    - [x] Verify navigation to new project <!-- id: 14 -->
+- [x] Create Project Guide (Indonesian) <!-- id: 15 -->
+    - [x] Draft presentation guide <!-- id: 16 -->
+    - [x] Write running instructions <!-- id: 17 -->
+    - [x] Detail technical architecture <!-- id: 18 -->

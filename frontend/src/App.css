@@ -1,0 +1,6 @@
+/* CSS reset for full width */
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}

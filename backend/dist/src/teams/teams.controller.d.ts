@@ -1,0 +1,67 @@
+import { TeamsService } from './teams.service';
+import { CreateTeamDto } from './dto/create-team.dto';
+import { CreateTaskDto } from './dto/create-task.dto';
+import { UpdateTaskStatusDto } from './dto/update-task-status.dto';
+import { UpdateTeamDto } from './dto/update-team.dto';
+export declare class TeamsController {
+    private readonly teamsService;
+    constructor(teamsService: TeamsService);
+    getAllTeams(): Promise<{
+        progress: number;
+        tasks: {
+            id: number;
+            title: string;
+            status: string;
+            teamId: number;
+        }[];
+        name: string;
+        id: number;
+    }[]>;
+    getTeam(id: number): Promise<{
+        progress: number;
+        tasks: {
+            id: number;
+            title: string;
+            status: string;
+            teamId: number;
+        }[];
+        name: string;
+        id: number;
+    }>;
+    createTeam(createTeamDto: CreateTeamDto): Promise<{
+        name: string;
+        id: number;
+    }>;
+    createTask(id: number, createTaskDto: CreateTaskDto): Promise<{
+        id: number;
+        title: string;
+        status: string;
+        teamId: number;
+    }>;
+    updateTaskStatus(id: number, updateTaskStatusDto: UpdateTaskStatusDto): Promise<{
+        id: number;
+        title: string;
+        status: string;
+        teamId: number;
+    }>;
+    updateTeam(id: number, updateTeamDto: UpdateTeamDto): Promise<{
+        name: string;
+        id: number;
+    }>;
+    deleteTeam(id: number): Promise<{
+        name: string;
+        id: number;
+    }>;
+    deleteTask(id: number): Promise<{
+        id: number;
+        title: string;
+        status: string;
+        teamId: number;
+    }>;
+    renameTask(id: number, title: string): Promise<{
+        id: number;
+        title: string;
+        status: string;
+        teamId: number;
+    }>;
+}
