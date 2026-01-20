@@ -14,6 +14,8 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TeamsController = void 0;
 const common_1 = require("@nestjs/common");
+const platform_express_1 = require("@nestjs/platform-express");
+const multer_config_1 = require("./multer.config");
 const passport_1 = require("@nestjs/passport");
 const teams_service_1 = require("./teams.service");
 const create_team_dto_1 = require("./dto/create-team.dto");
@@ -24,6 +26,9 @@ let TeamsController = class TeamsController {
     teamsService;
     constructor(teamsService) {
         this.teamsService = teamsService;
+    }
+    async uploadTaskAttachment(id, file) {
+        return this.teamsService.setTaskAttachment(id, file?.filename);
     }
     async getAllTeams() {
         return this.teamsService.getAllTeams();
@@ -54,6 +59,15 @@ let TeamsController = class TeamsController {
     }
 };
 exports.TeamsController = TeamsController;
+__decorate([
+    (0, common_1.Patch)('tasks/:id/attachment'),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file', multer_config_1.multerConfig)),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    __param(1, (0, common_1.UploadedFile)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Object]),
+    __metadata("design:returntype", Promise)
+], TeamsController.prototype, "uploadTaskAttachment", null);
 __decorate([
     (0, common_1.Get)('teams'),
     __metadata("design:type", Function),

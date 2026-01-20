@@ -7,6 +7,7 @@ interface Task {
     title: string;
     status: TaskStatus;
     deadline?: string | null;
+    attachment?: string | null;
 }
 
 interface TaskCardProps {
@@ -20,6 +21,7 @@ interface TaskCardProps {
     onRename?: (taskId: number) => void;
     onRenameCancel?: () => void;
     showDeadline?: boolean;
+    onUploadAttachment?: (taskId: number, file: File) => void;
 }
 
 const TaskCard: React.FC<TaskCardProps> = ({
@@ -32,7 +34,8 @@ const TaskCard: React.FC<TaskCardProps> = ({
     setEditingTitle,
     onRename,
     onRenameCancel,
-    showDeadline
+    showDeadline,
+    onUploadAttachment
 }) => {
     // Helper: konversi UTC ke WIB dan format
     const formatDeadline = (iso: string) => {
@@ -50,6 +53,19 @@ const TaskCard: React.FC<TaskCardProps> = ({
         if (diffMs < 0) deadlineWarning = '⚠️ Lewat deadline!';
         else if (diffMs < 24 * 60 * 60 * 1000) deadlineWarning = '⏰ <24 jam!';
     }
+    const getFileIcon = (fileName: string) => {
+        if (!fileName) return "📄";
+        const extension = fileName.split('.').pop()?.toLowerCase();
+        switch (extension) {
+            case 'pdf': return "📕";
+            case 'jpg': case 'jpeg': case 'png': return "🖼️";
+            case 'doc': case 'docx': return "📘";
+            case 'xls': case 'xlsx': return "📊";
+            case 'zip': case 'rar': return "📦";
+            default: return "📄";
+        }
+    };
+
     return (
         <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow relative">
             {isEditing ? (
@@ -78,6 +94,36 @@ const TaskCard: React.FC<TaskCardProps> = ({
                     {deadlineWarning && <span className={deadlineWarning.includes('Lewat') ? 'text-red-500 font-bold' : 'text-yellow-600 font-bold'}>{deadlineWarning}</span>}
                 </div>
             )}
+            {/* Attachment upload & download */}
+            <div className="mb-2">
+                {task.attachment ? (
+                    <a
+                        href={`http://localhost:3000/uploads/${task.attachment}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 underline text-xs mr-2 flex items-center gap-1"
+                    >
+                        {getFileIcon(task.attachment)} <span>{task.attachment}</span>
+                    </a>
+                ) : (
+                    onUploadAttachment && (
+                        <label className="text-xs text-gray-500 cursor-pointer inline-block">
+                            <input
+                                type="file"
+                                style={{ display: 'none' }}
+                                onChange={e => {
+                                    if (e.target.files && e.target.files[0]) {
+                                        onUploadAttachment(task.id, e.target.files[0]);
+                                        e.target.value = '';
+                                    }
+                                }}
+                                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png,.mp4,.zip,.rar"
+                            />
+                            <span className="underline hover:text-indigo-600">Upload Attachment</span>
+                        </label>
+                    )
+                )}
+            </div>
             <button
                 onClick={() => onDelete && onDelete(task.id)}
                 className="absolute top-2 right-2 text-red-400 hover:text-red-600 bg-white rounded-full p-1 shadow-sm"

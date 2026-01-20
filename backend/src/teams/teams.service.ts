@@ -5,6 +5,14 @@ import { PrismaService } from '../prisma/prisma.service';
 export class TeamsService {
     constructor(private prisma: PrismaService) { }
 
+    // Set attachment file ke task
+    async setTaskAttachment(taskId: number, filename: string) {
+        return this.prisma.task.update({
+            where: { id: taskId },
+            data: { attachment: filename },
+        });
+    }
+
     async getAllTeams() {
         const teams = await this.prisma.team.findMany({
             include: { tasks: true },

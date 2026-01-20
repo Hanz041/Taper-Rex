@@ -168,7 +168,6 @@ function ProjectList() {
                             +
                         </div>
                         <h3 className="text-lg font-medium text-gray-500 group-hover:text-indigo-600">Create New Project</h3>
-                        <p className="text-xs text-gray-400 mt-1">Start a new team collaboration</p>
                     </button>
                 </div>
             </main>

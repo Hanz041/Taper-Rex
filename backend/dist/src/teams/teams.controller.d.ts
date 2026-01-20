@@ -6,6 +6,14 @@ import { UpdateTeamDto } from './dto/update-team.dto';
 export declare class TeamsController {
     private readonly teamsService;
     constructor(teamsService: TeamsService);
+    uploadTaskAttachment(id: number, file: Express.Multer.File): Promise<{
+        id: number;
+        title: string;
+        status: string;
+        deadline: Date | null;
+        attachment: string | null;
+        teamId: number;
+    }>;
     getAllTeams(): Promise<{
         progress: number;
         tasks: {
@@ -13,6 +21,7 @@ export declare class TeamsController {
             title: string;
             status: string;
             deadline: Date | null;
+            attachment: string | null;
             teamId: number;
         }[];
         name: string;
@@ -25,6 +34,7 @@ export declare class TeamsController {
             title: string;
             status: string;
             deadline: Date | null;
+            attachment: string | null;
             teamId: number;
         }[];
         name: string;
@@ -39,6 +49,7 @@ export declare class TeamsController {
         title: string;
         status: string;
         deadline: Date | null;
+        attachment: string | null;
         teamId: number;
     }>;
     updateTaskStatus(id: number, updateTaskStatusDto: UpdateTaskStatusDto): Promise<{
@@ -46,6 +57,7 @@ export declare class TeamsController {
         title: string;
         status: string;
         deadline: Date | null;
+        attachment: string | null;
         teamId: number;
     }>;
     updateTeam(id: number, updateTeamDto: UpdateTeamDto): Promise<{
@@ -61,6 +73,7 @@ export declare class TeamsController {
         title: string;
         status: string;
         deadline: Date | null;
+        attachment: string | null;
         teamId: number;
     }>;
     renameTask(id: number, title: string): Promise<{
@@ -68,6 +81,7 @@ export declare class TeamsController {
         title: string;
         status: string;
         deadline: Date | null;
+        attachment: string | null;
         teamId: number;
     }>;
 }

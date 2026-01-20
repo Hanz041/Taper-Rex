@@ -17,6 +17,12 @@ let TeamsService = class TeamsService {
     constructor(prisma) {
         this.prisma = prisma;
     }
+    async setTaskAttachment(taskId, filename) {
+        return this.prisma.task.update({
+            where: { id: taskId },
+            data: { attachment: filename },
+        });
+    }
     async getAllTeams() {
         const teams = await this.prisma.team.findMany({
             include: { tasks: true },

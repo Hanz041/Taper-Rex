@@ -8,6 +8,7 @@ interface Task {
   title: string;
   status: 'TODO' | 'DOING' | 'DONE';
   deadline?: string | null;
+  attachment?: string | null;
 }
 
 interface TeamData {
@@ -29,6 +30,22 @@ function ProjectDetail() {
   const [newTeamName, setNewTeamName] = useState('');
   const [editingTaskId, setEditingTaskId] = useState<number|null>(null);
   const [editingTaskTitle, setEditingTaskTitle] = useState('');
+  // Upload attachment
+  const handleUploadAttachment = async (taskId: number, file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+      const response = await fetch(`${API_URL}/tasks/${taskId}/attachment`, {
+        method: 'PATCH',
+        body: formData,
+      });
+      if (!response.ok) throw new Error('Failed to upload attachment');
+      fetchTeamData();
+    } catch (err) {
+      alert('Failed to upload attachment.');
+    }
+  };
+
   // Hapus task
   const handleDeleteTask = async (taskId: number) => {
     if (!window.confirm('Are you sure you want to delete this task?')) return;
@@ -298,6 +315,7 @@ function ProjectDetail() {
                   onRename={handleRenameTask}
                   onRenameCancel={() => { setEditingTaskId(null); setEditingTaskTitle(''); }}
                   showDeadline
+                  onUploadAttachment={handleUploadAttachment}
                 />
               ))}
               {todoTasks.length === 0 && <p className="text-center text-gray-400 text-sm py-4">No tasks to do.</p>}

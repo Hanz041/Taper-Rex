@@ -6,6 +6,7 @@ datasource db {
   provider = "sqlite"
 }
 
+
 model Team {
   id    Int    @id @default(autoincrement())
   name  String
@@ -13,12 +14,13 @@ model Team {
 }
 
 model Task {
-  id       Int      @id @default(autoincrement())
-  title    String
-  status   String   @default("TODO")
-  deadline DateTime? // nullable, optional
-  teamId   Int
-  team     Team     @relation(fields: [teamId], references: [id])
+  id         Int      @id @default(autoincrement())
+  title      String
+  status     String   @default("TODO")
+  deadline   DateTime? // nullable, optional
+  attachment String?   // path file upload (nullable)
+  teamId     Int
+  team       Team     @relation(fields: [teamId], references: [id])
 }
 
 model User {

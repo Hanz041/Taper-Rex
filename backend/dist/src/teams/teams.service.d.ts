@@ -2,6 +2,14 @@ import { PrismaService } from '../prisma/prisma.service';
 export declare class TeamsService {
     private prisma;
     constructor(prisma: PrismaService);
+    setTaskAttachment(taskId: number, filename: string): Promise<{
+        id: number;
+        title: string;
+        status: string;
+        deadline: Date | null;
+        attachment: string | null;
+        teamId: number;
+    }>;
     getAllTeams(): Promise<{
         progress: number;
         tasks: {
@@ -9,6 +17,7 @@ export declare class TeamsService {
             title: string;
             status: string;
             deadline: Date | null;
+            attachment: string | null;
             teamId: number;
         }[];
         name: string;
@@ -25,6 +34,7 @@ export declare class TeamsService {
             title: string;
             status: string;
             deadline: Date | null;
+            attachment: string | null;
             teamId: number;
         }[];
         name: string;
@@ -39,6 +49,7 @@ export declare class TeamsService {
         title: string;
         status: string;
         deadline: Date | null;
+        attachment: string | null;
         teamId: number;
     }>;
     updateTaskStatus(taskId: number, status: string): Promise<{
@@ -46,6 +57,7 @@ export declare class TeamsService {
         title: string;
         status: string;
         deadline: Date | null;
+        attachment: string | null;
         teamId: number;
     }>;
     updateTeam(teamId: number, name: string): Promise<{
@@ -61,6 +73,7 @@ export declare class TeamsService {
         title: string;
         status: string;
         deadline: Date | null;
+        attachment: string | null;
         teamId: number;
     }>;
     renameTask(taskId: number, title: string): Promise<{
@@ -68,6 +81,7 @@ export declare class TeamsService {
         title: string;
         status: string;
         deadline: Date | null;
+        attachment: string | null;
         teamId: number;
     }>;
     private calculateProgress;

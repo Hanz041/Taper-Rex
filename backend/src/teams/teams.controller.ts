@@ -1,4 +1,6 @@
-import { Controller, Get, Post, Patch, Delete, Param, Body, ParseIntPipe, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Param, Body, ParseIntPipe, UseGuards, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { multerConfig } from './multer.config';
 import { AuthGuard } from '@nestjs/passport';
 import { TeamsService } from './teams.service';
 import { CreateTeamDto } from './dto/create-team.dto';
@@ -10,6 +12,17 @@ import { UpdateTeamDto } from './dto/update-team.dto';
 @UseGuards(AuthGuard('jwt'))
 export class TeamsController {
     constructor(private readonly teamsService: TeamsService) { }
+
+    // Endpoint upload attachment ke task
+    @Patch('tasks/:id/attachment')
+    @UseInterceptors(FileInterceptor('file', multerConfig))
+    async uploadTaskAttachment(
+        @Param('id', ParseIntPipe) id: number,
+        @UploadedFile() file: Express.Multer.File,
+    ) {
+        // Simpan path file ke kolom attachment
+        return this.teamsService.setTaskAttachment(id, file?.filename);
+    }
 
     @Get('teams')
     async getAllTeams() {
